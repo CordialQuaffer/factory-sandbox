@@ -1,0 +1,13 @@
+{
+  "name": "factory-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small target project for coipool main-factory end-to-end tests.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
