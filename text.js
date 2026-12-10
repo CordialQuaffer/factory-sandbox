@@ -17,7 +17,8 @@ export function titleCase(text) {
     .join(" ");
 }
 
-/** Count the words in a piece of text. */
+/** Count the words in a piece of text, ignoring surrounding and repeated whitespace. */
 export function wordCount(text) {
-  return String(text).split(" ").length;
+  const trimmed = String(text).trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
 }

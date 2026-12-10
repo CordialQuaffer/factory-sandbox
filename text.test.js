@@ -13,3 +13,16 @@ test("titleCase capitalizes each word", () => {
 test("wordCount counts single-spaced words", () => {
   assert.equal(wordCount("one two three"), 3);
 });
+
+test("wordCount ignores leading, trailing, and repeated whitespace", () => {
+  assert.equal(wordCount("  one   two\t\nthree  "), 3);
+  assert.equal(wordCount("one two three"), 3);
+  assert.equal(wordCount("  one"), 1);
+  assert.equal(wordCount("one  "), 1);
+  assert.equal(wordCount("\tone\n \ttwo"), 2);
+});
+
+test("wordCount returns 0 for empty or whitespace-only input", () => {
+  assert.equal(wordCount(""), 0);
+  assert.equal(wordCount("   \t\n "), 0);
+});
