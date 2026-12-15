@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, titleCase, wordCount } from "./text.js";
+import { slugify, titleCase, wordCount, double } from "./text.js";
 
 test("slugify lowercases and joins words with hyphens", () => {
   assert.equal(slugify("  Hello, World!  "), "hello-world");
@@ -25,4 +25,8 @@ test("wordCount ignores leading, trailing, and repeated whitespace", () => {
 test("wordCount returns 0 for empty or whitespace-only input", () => {
   assert.equal(wordCount(""), 0);
   assert.equal(wordCount("   \t\n "), 0);
+});
+
+test("double doubles numeric input", () => {
+  assert.equal(double(3), 6);
 });

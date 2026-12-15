@@ -22,3 +22,8 @@ export function wordCount(text) {
   const trimmed = String(text).trim();
   return trimmed ? trimmed.split(/\s+/).length : 0;
 }
+
+/** Double a numeric value. */
+export function double(n) {
+  return n * 2;
+}
