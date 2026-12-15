@@ -27,3 +27,18 @@ export function wordCount(text) {
 export function double(n) {
   return n * 2;
 }
+
+/**
+ * Strictly validate an authorization role.
+ *
+ * Accepts only the exact primitive strings "reader" or "writer". Every other
+ * value is rejected with `false`, including whitespace-padded or mixed-case
+ * strings, boxed String objects, objects, arrays, and nullish values. Input is
+ * never coerced or trimmed.
+ *
+ * @param {unknown} value Value to validate.
+ * @returns {boolean} `true` only for the exact primitive strings "reader" or "writer".
+ */
+export function isValidRole(value) {
+  return value === "reader" || value === "writer";
+}
